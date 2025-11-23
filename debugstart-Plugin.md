@@ -1,12 +1,10 @@
-## debugstart Plugin
-
 MAME debugger has a quirk where you cannot use it unless you enable it at MAME startup with `-debug` or `-d` on the command line. Then the GUI is immediately displayed, and you cannot continue with starting the machine unless you press `F12` key to Run and Hide Debugger, or `F5` key to Run.
 
 debugstart plugin will keep the debugger enabled without showing the initial UI, allowing you to later press the Break in Debugger assigned key.
 
 The plugin can be used with all MAME machines, not just the ZX Spectrum Next.
 
-### Installation
+## Installation
 
 To install, download the `debugstart.zip` file from the [latest release](https://github.com/Threetwosevensixseven/MAMENextPlugins/releases/latest), and unzip it into your configured [MAME plugins folder](https://docs.mamedev.org/plugins/index.html#using-plugins) folder, so that the MAME plugins folder contains a `debugstart` folder with the `.lua` and `.json` files inside it.
 
@@ -16,9 +14,9 @@ You also need to add the [`-d`](https://docs.mamedev.org/commandline/commandline
 
 You also need to add `-plugin debugstart` to your command line arguments, to enable nextfaststart to run. If you want to see messages when the plugin is doing something, you can add `-plugin console,debugstart` instead, which will open a console window containing realtime log entries when MAME is launched.
 
-### Usage
+## Usage
 
-#### Starting MAME
+### Starting MAME
 
 If you run MAME like this now (with the console plugin as well), you should see that the Next machine starts up without showing the debugger UI, and you should see something like this in the console:
 
@@ -61,7 +59,7 @@ debugstart: Started plugin
 
 The [Break in Debugger](https://docs.mamedev.org/usingmame/defaultkeys.html#mame-user-interface-controls) assigned key will have no effect when you press it.
 
-### Licence and Acknowledgements
+## Licence and Acknowledgements
 
 All plugins except are copyright © 2025 Robin Verhagen-Guest, and are licensed under [MIT](https://github.com/Threetwosevensixseven/MAMENextPlugins/blob/main/LICENSE).
 
