@@ -1,6 +1,6 @@
 MAME debugger has a quirk where you cannot use it unless you enable it at MAME startup with `-debug` or `-d` on the command line. Then the GUI is immediately displayed, and you cannot continue with starting the machine unless you press `F12` key to Run and Hide Debugger, or `F5` key to Run.
 
-debugstart plugin will keep the debugger enabled without showing the initial UI, allowing you to later press the Break in Debugger assigned key.
+**debugstart** plugin will keep the debugger enabled without showing the initial UI, allowing you to later press the Break in Debugger assigned key.
 
 The plugin can be used with all MAME machines, not just the ZX Spectrum Next.
 
