@@ -1,10 +1,8 @@
-## nextfaststart Plugin
-
-nextfaststart plugin is a simple helper to minimize boot time on the [ZX Spectrum Next (tbblue)](https://wiki.specnext.dev/MAME:Installing) machine in the MAME emulator.
+**nextfaststart** plugin is a simple helper to minimize boot time on the [ZX Spectrum Next (tbblue)](https://wiki.specnext.dev/MAME:Installing) machine in the MAME emulator.
 
 The plugin does not have any effect on other MAME emulated machines, even if they are Spectrums or contain Z80 XCPUs with `OUT` instructions.
 
-### Installation
+## Installation
 
 To install, download the `nextfaststart.zip` file from the [latest release](https://github.com/Threetwosevensixseven/MAMENextPlugins/releases/latest), and unzip it into your configured [MAME plugins folder](https://docs.mamedev.org/plugins/index.html#using-plugins) folder, so that the MAME plugins folder contains a `nextfaststart` folder with the `.lua` and `.json` files inside it.
 
@@ -12,9 +10,9 @@ You may either enable plugins by as described [here](https://docs.mamedev.org/pl
 
 You also need to add `-plugin nextfaststart` to your command line arguments, to enable nextfaststart to run. If you want to see when the plugin is switching between Normal Speed and Fast Speed, you can add `-plugin console,nextfaststart` instead, which will open a console window containing realtime log entries when MAME is launched.
 
-### Usage
+## Usage
 
-#### Starting MAME
+### Starting MAME
 If you run MAME like this now (with the console plugin as well), you should see that the Next machine was greatly reduced (yay!), and should see something like this in the console:
 
  something like this:
@@ -44,8 +42,9 @@ nextfaststart: Reset at Max Speed
 
 If you press the F11 key in MAME, you will see something like `skip 10/10 2000%` which indicates that MAME is currently running at max speed (equivalent to the [`-nothrottle`](https://docs.mamedev.org/commandline/commandline-all.html#mame-commandline-nothrottle) command line argument) and with max frame skips (equivalent to the [`-frameskip 10`](https://docs.mamedev.org/commandline/commandline-all.html#mame-commandline-frameskip) arg).
 
-### Sending Speed Commands
-#### Normal Speed Command
+## Sending Speed Commands
+
+### Normal Speed Command
 However, this is way too fast to actually type in NextBASIC, or to test that asm/C/Boriel/forth/whatever program you were using MAME to debug. So we need a way to slow it back down at the right point, ready for usage.
 
 Add this to your NextBASIC `autoexec.bas`:
@@ -85,7 +84,7 @@ nextfaststart: Normal Speed command received
 
 Doing the Normal Speed `OUT` inside your project file is likely to result in slightly more speedup than doing it in NextBASIC, as the loading of the project file will also be speeded up to Max Speed.
 
-#### Max Speed Command
+### Max Speed Command
 Writing `1` to I/O port `$2f3b` will put the MAME ZX Spectrum Next machine back to max speed, similar to how it starts up. So in NextBASIC:
 
 ```
@@ -104,7 +103,7 @@ You may liberally mix Normal Speed and Max Speed commands throughout your code. 
 
 Every time you hard or soft reset the MAME ZX Spectrum Next machine (`F3` key), the plugin will also switch to Max Speed again.
 
-#### Other Commands
+### Other Commands
 If you write any other values to port I/O port `$2f3b`, such as `OUT %$2f3b, 99`, the plugin will ignore them and log this output:
 
 ```
@@ -113,7 +112,7 @@ nextfaststart: Command 99 ignored
 
 It is likely that other ZX Spectrum Next plugins will use other command numbers on this port, and will similarly ignore commands `0` and `1`.
 
-### Licence and Acknowledgements
+## Licence and Acknowledgements
 
 All plugins except are copyright © 2025 Robin Verhagen-Guest, and are licensed under [MIT](https://github.com/Threetwosevensixseven/MAMENextPlugins/blob/main/LICENSE).
 
